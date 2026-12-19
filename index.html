@@ -5685,29 +5685,56 @@ body {
   margin: 10px 0 6px;
 }
 .uni-filters {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 8px 0;
-}
-.uni-f {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
+  margin: 8px 0;
 }
-.uni-f span {
+.uni-frow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.uni-flab {
   font-size: 11.5px;
   color: var(--ds-ink-2);
 }
-.uni-f select {
+.uni-fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.uni-fc {
   font: inherit;
-  font-size: 13px;
-  padding: 8px 10px;
-  min-height: 40px;
+  font-size: 12px;
+  padding: 7px 11px;
+  border-radius: 999px;
   border: 1px solid var(--ds-hairline);
-  border-radius: 8px;
   background: #fff;
   color: var(--ds-ink);
+  cursor: pointer;
+  min-height: 34px;
+}
+.uni-fc.is-on {
+  background: rgba(115, 168, 154, 0.20);
+  border-color: rgba(115, 168, 154, 0.60);
+  font-weight: 600;
+}
+.uni-search {
+  position: relative;
+}
+.uni-clr {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ds-ink-2);
+  cursor: pointer;
+  padding: 4px 6px;
 }
 .uni-toggles {
   display: flex;
@@ -5716,8 +5743,9 @@ body {
   margin: 6px 0 4px;
 }
 .uni-count {
-  font-size: 12px;
-  color: var(--ds-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink);
   margin: 8px 0 2px;
 }
 .uni-group {
@@ -5875,9 +5903,6 @@ body {
   margin: 4px 0 8px;
 }
 @media (min-width: 720px) {
-  .uni-filters {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .uni-facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -19262,6 +19287,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var pct1 = (v) => v == null ? "\u2014" : `${(v * 100).toFixed(1)}\u066A`;
   var num1 = (v, d = 1) => v == null ? "\u2014" : v.toFixed(d);
   var pctS = (v) => v == null ? "\u2014" : `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}\u066A`;
+  function ChipRow({ label, value, options, onPick }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "uni-frow", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "uni-flab", children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "uni-fchips", children: options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+        "button",
+        {
+          type: "button",
+          className: `uni-fc${value === o.v ? " is-on" : ""}`,
+          "aria-pressed": value === o.v,
+          onClick: () => onPick(o.v),
+          children: o.l
+        },
+        o.v
+      )) })
+    ] });
+  }
   function UniRow({ r, rank, open, onToggle }) {
     const nw = NEWS[r.t];
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "uni-item", children: [
@@ -19492,34 +19533,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         k3
       )) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "uni-filters", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0645\u062E\u0627\u0637\u0631\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: risk, onChange: (e2) => setRisk(e2.target.value), children: [ALL, ...RISKS].map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { children: o }, o)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0633\u064A\u0648\u0644\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: liq, onChange: (e2) => setLiq(e2.target.value), children: GRADES.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { children: o }, o)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0642\u0648\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: str, onChange: (e2) => setStr(e2.target.value), children: STRS.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { children: o }, o)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0645\u0627\u0644\u064A\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: fin, onChange: (e2) => setFin(e2.target.value), children: FINS.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { children: o }, o)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u062A\u0642\u064A\u064A\u0645" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: val, onChange: (e2) => setVal(e2.target.value), children: VALS.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { children: o }, o)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0642\u0637\u0627\u0639" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: sec, onChange: (e2) => setSec(e2.target.value), children: sectors.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { children: o }, o)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "uni-f", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u062A\u0631\u062A\u064A\u0628" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("select", { value: sort, onChange: (e2) => setSort(e2.target.value), children: SORTS.map((o) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("option", { value: o.v, children: o.l }, o)) })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u0645\u062E\u0627\u0637\u0631\u0629", value: risk, options: [ALL, ...RISKS].map((o) => ({ v: o, l: o })), onPick: setRisk }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u0633\u064A\u0648\u0644\u0629", value: liq, options: GRADES.map((o) => ({ v: o, l: o })), onPick: setLiq }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u0642\u0648\u0629", value: str, options: STRS.map((o) => ({ v: o, l: o })), onPick: setStr }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u0645\u0627\u0644\u064A\u0629", value: fin, options: FINS.map((o) => ({ v: o, l: o })), onPick: setFin }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u062A\u0642\u064A\u064A\u0645", value: val, options: VALS.map((o) => ({ v: o, l: o })), onPick: setVal }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u0642\u0637\u0627\u0639", value: sec, options: sectors.map((o) => ({ v: o, l: o })), onPick: setSec }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ChipRow, { label: "\u062A\u0631\u062A\u064A\u0628", value: sort, options: SORTS, onPick: setSort })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "uni-toggles", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: `dash-chip${near ? " is-on" : ""}`, "aria-pressed": near, onClick: () => setNear(!near), children: "\u0642\u0631\u064A\u0628 \u0645\u0646 \u0642\u0627\u0639 \u0627\u0644\u0633\u0646\u0629 (12\u066A \u0623\u0648 \u0623\u0642\u0644)" }),
@@ -19535,16 +19555,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "dash-chip", onClick: reset, children: "\u0635\u0641\u0651\u0631 \u0627\u0644\u0641\u0644\u0627\u062A\u0631" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "dash-field", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-        "input",
-        {
-          className: "dash-select",
-          value: q2,
-          placeholder: "\u0627\u0628\u062D\u062B \u0628\u0627\u0644\u0643\u0648\u062F \u0623\u0648 \u0627\u0644\u0627\u0633\u0645",
-          "aria-label": "\u0627\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0645\u0624\u0634\u0631",
-          onChange: (e2) => setQ(e2.target.value)
-        }
-      ) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "dash-field uni-search", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "input",
+          {
+            className: "dash-select",
+            value: q2,
+            placeholder: "\u0627\u0628\u062D\u062B \u0628\u0627\u0644\u0643\u0648\u062F \u0623\u0648 \u0627\u0644\u0627\u0633\u0645",
+            "aria-label": "\u0627\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0645\u0624\u0634\u0631",
+            onChange: (e2) => setQ(e2.target.value)
+          }
+        ),
+        q2 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "uni-clr", onClick: () => setQ(""), "aria-label": "\u0627\u0645\u0633\u062D \u0627\u0644\u0628\u062D\u062B", children: "\xD7" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "uni-count", children: [
         list.length,
         " \u0633\u0647\u0645 \u0645\u0646 ",
